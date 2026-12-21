@@ -2,7 +2,9 @@
 
 Keep only real projects Mazhar provides. Never add demo or placeholder apps or websites.
 
-Work cards are driven by `content/projects.ts`. The Apps tab lists `kind: 'app'`. The Websites tab lists `kind: 'website'`. App detail pages are generated automatically at `/apps/<slug>/`.
+Work cards are driven by `content/projects.ts`. The Apps tab lists `kind: 'app'` in a **2-column grid** (`grid-cols-2 gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-3`) so vertical app video cards sit side-by-side on mobile. The Websites tab lists `kind: 'website'`. App detail pages are generated automatically at `/apps/<slug>/`.
+
+Home Apps cards autoplay the muted looping preview video. `/apps/<slug>/` does **not** show that video: the page is Icon + Name → Download → Screenshots gallery → Features / Details → Back to Work.
 
 ## Add a Website
 
@@ -39,10 +41,11 @@ Website cards open `liveUrl` (or `demoUrl`) in a new tab.
 
 1. Encode the portrait screen recording with the same `ffmpeg` flags into `public/videos/<slug>.mp4`.
 2. Put assets in `public/images/apps/<slug>/`:
-   - `icon.png` or `icon.webp` — real launcher icon
+   - `icon.png` — real launcher icon at **512×512**, rendered from the highest-res source (adaptive icon vectors, SVG, Play Store 512, or `mipmap-xxxhdpi`). It must stay crisp on retina (`object-cover`, rounded squircle, no blur).
    - `poster.webp` — crisp in-app frame, not a home screen or black transition
-   - `screen-1.webp` … `screen-N.webp` — distinct portrait screenshots
-3. Add an entry to `content/projects.ts`:
+   - `screen-1.webp` … `screen-N.webp` — distinct portrait screenshots; none may be black or blank frames
+3. Keep the preview video on the Home Apps tab card only. Do not add a video player to `/apps/<slug>/`; the screenshots gallery sits directly below Download.
+4. Add an entry to `content/projects.ts`:
 
 ```ts
 {
@@ -69,7 +72,7 @@ Website cards open `liveUrl` (or `demoUrl`) in a new tab.
 }
 ```
 
-4. Rebuild. `generateStaticParams` in `app/apps/[slug]/page.tsx` creates `/apps/<slug>/` automatically. Clicking the Apps card opens that page.
+5. Rebuild. `generateStaticParams` in `app/apps/[slug]/page.tsx` creates `/apps/<slug>/` automatically. Clicking the Apps card opens that page.
 
 If a GitHub Release APK exists, set `downloadUrl` to the asset `browser_download_url`. Otherwise use the releases page, or the repo URL if there are no releases.
 

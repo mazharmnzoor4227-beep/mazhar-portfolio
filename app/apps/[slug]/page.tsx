@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import SiteHeader from '@/components/SiteHeader';
 import Footer from '@/components/Footer';
 import Reveal from '@/components/Reveal';
-import AppPreview from '@/components/AppPreview';
+import ScreenshotGallery from '@/components/ScreenshotGallery';
 import { ArrowLeft, Download, Star } from '@/components/Icons';
 import { apps, getProject } from '@/content/projects';
 import { site } from '@/content/site';
@@ -40,7 +40,7 @@ export default async function AppDetailPage({ params }: { params: Promise<Params
           <Reveal delay={40} className="mx-auto max-w-3xl text-center">
             <div className="flex flex-col items-center gap-4">
               {project.icon ? (
-                <img src={project.icon} alt="" className="size-20 rounded-[22px] bg-white/90 object-contain p-2 shadow-[0_10px_30px_rgba(0,0,0,0.08)] md:size-24" />
+                <img src={project.icon} alt="" className="size-20 rounded-[22px] object-cover shadow-[0_10px_30px_rgba(0,0,0,0.08)] md:size-24" />
               ) : (
                 <span className="grid size-20 place-items-center rounded-[22px] border border-(--i-ink)/20 font-script text-[40px] md:size-24">{project.title.slice(0, 1)}</span>
               )}
@@ -65,24 +65,9 @@ export default async function AppDetailPage({ params }: { params: Promise<Params
             )}
           </Reveal>
 
-          <Reveal delay={120} className="mt-12">
-            <AppPreview title={project.title} poster={project.thumb} videoUrl={project.videoUrl} icon={project.icon} />
-          </Reveal>
-
-          <Reveal delay={140} className="mx-auto mt-10 max-w-4xl">
+          <Reveal delay={120} className="mx-auto mt-10 max-w-4xl">
             <h2 className="text-center font-body text-[11px] font-bold uppercase tracking-[0.3em] text-(--i-ink)/50">Screenshots</h2>
-            <div className="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3">
-              {project.screenshots.map((src) => (
-                <div key={src} className="w-[min(210px,68vw)] shrink-0 snap-center">
-                  <div className="phone-bezel">
-                    <div className="phone-notch" aria-hidden="true" />
-                    <div className="phone-screen">
-                      <img src={src} alt={`${project.title} screenshot`} loading="lazy" className="absolute inset-0 size-full object-cover" />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <ScreenshotGallery title={project.title} screenshots={project.screenshots} />
           </Reveal>
 
           <div className="mx-auto mt-14 max-w-2xl">

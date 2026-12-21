@@ -24,7 +24,7 @@ export default function AppPhoneMedia({
         <img src={poster} alt="" aria-hidden="true" className="absolute inset-0 size-full object-cover opacity-35" />
         <span className="absolute inset-0 grid place-items-center">
           {icon ? (
-            <img src={icon} alt="" className="size-16 rounded-[18px] bg-white/90 object-contain p-2" />
+            <img src={icon} alt="" className="size-16 rounded-[18px] object-cover" />
           ) : (
             <span className="font-script text-[56px] leading-none text-white/90">{title.slice(0, 1)}</span>
           )}
