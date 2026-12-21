@@ -1,77 +1,52 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { useEffect, useRef, useState } from 'react';
 import { site } from '@/content/site';
-import { Close, Ellipsis } from './Icons';
-import ThemeToggle from './ThemeToggle';
+import { Ellipsis } from './Icons';
 
 export default function MobileMenu({ homeLinks = false }: { homeLinks?: boolean }) {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const rootRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
+    const onPointer = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
-    document.addEventListener('keydown', onKey);
-    const prev = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = 'hidden';
+    document.addEventListener('pointerdown', onPointer);
+    window.addEventListener('keydown', onKey);
     return () => {
-      document.removeEventListener('keydown', onKey);
-      document.documentElement.style.overflow = prev;
+      document.removeEventListener('pointerdown', onPointer);
+      window.removeEventListener('keydown', onKey);
     };
   }, [open]);
 
   return (
-    <div className="relative md:hidden">
+    <div ref={rootRef} className="relative md:hidden">
       <button
         type="button"
-        aria-label="Open menu"
+        aria-label={open ? 'Close menu' : 'Open menu'}
         aria-expanded={open}
-        onClick={() => setOpen(true)}
+        onClick={() => setOpen((v) => !v)}
         className="-mr-2 grid h-10 w-10 place-items-center rounded-full transition-colors hover:bg-(--i-ink)/5"
       >
         <Ellipsis size={18} />
       </button>
-      {open && mounted
-        ? createPortal(
-            <div className="fixed inset-0 z-[90] flex flex-col bg-(--i-paper) px-6 py-5 text-(--i-ink)" role="dialog" aria-modal="true" aria-label="Menu">
-              <div className="flex items-center justify-between">
-                <a href="/#home" onClick={() => setOpen(false)} className="font-script text-[30px] leading-none">
-                  {site.wordmark}
-                </a>
-                <div className="flex items-center gap-1">
-                  <ThemeToggle />
-                  <button type="button" aria-label="Close menu" onClick={() => setOpen(false)} className="-mr-2 grid h-10 w-10 place-items-center rounded-full hover:bg-(--i-ink)/5">
-                    <Close size={18} />
-                  </button>
-                </div>
-              </div>
-              <nav className="mt-16 flex flex-col">
-                {site.nav.map((n, i) => (
-                  <a
-                    key={n.label}
-                    href={homeLinks ? n.href : n.hrefHome}
-                    onClick={() => setOpen(false)}
-                    className="flex items-baseline justify-between border-b border-(--i-ink)/15 py-6 font-serif-accent text-[clamp(2.2rem,9vw,3.2rem)] leading-none transition-colors hover:text-(--i-ink)/60"
-                    style={{ animation: `card-in 0.6s cubic-bezier(0.16,1,0.3,1) ${i * 60}ms both` }}
-                  >
-                    {n.label}
-                    <span className="font-body text-[10px] uppercase tracking-[0.3em] text-(--i-ink)/40">0{i + 1}</span>
-                  </a>
-                ))}
-              </nav>
-              <p className="mt-auto font-body text-[10px] uppercase tracking-[0.3em] text-(--i-ink)/45">
-                {site.name} — Portfolio ’{site.yearTag}
-              </p>
-            </div>,
-            document.body
-          )
-        : null}
+      {open ? (
+        <nav className="absolute right-0 top-11 z-10 min-w-[168px] origin-top-right rounded-2xl border border-(--i-ink)/10 bg-(--i-paper)/95 p-1.5 shadow-[0_14px_40px_rgba(0,0,0,0.12)] backdrop-blur">
+          {site.nav.map((n) => (
+            <a
+              key={n.label}
+              href={homeLinks ? n.href : n.hrefHome}
+              onClick={() => setOpen(false)}
+              className="block rounded-xl px-4 py-3 font-body text-[11px] uppercase tracking-[0.25em] text-(--i-ink)/80 transition-colors hover:bg-(--i-ink)/5 hover:text-(--i-ink)"
+            >
+              {n.label}
+            </a>
+          ))}
+        </nav>
+      ) : null}
     </div>
   );
 }

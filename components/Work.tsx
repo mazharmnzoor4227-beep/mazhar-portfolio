@@ -7,7 +7,8 @@ import { site } from '@/content/site';
 import SectionHeading from './SectionHeading';
 import Reveal from './Reveal';
 import InkFrame from './InkFrame';
-import { ArrowUpRight, Star } from './Icons';
+import WorkPreview from './WorkPreview';
+import { Star } from './Icons';
 
 const INITIAL = 6;
 
@@ -28,8 +29,6 @@ export default function Work() {
 
   const remaining = work.length - INITIAL;
 
-  // After filtering, page height changes: tell the thread to remeasure
-  // (debounced there) so its single line stays correct and never hangs.
   useEffect(() => {
     const id = requestAnimationFrame(() => window.dispatchEvent(new Event('thread:remeasure')));
     return () => cancelAnimationFrame(id);
@@ -37,7 +36,7 @@ export default function Work() {
 
   return (
     <section id="work" className="relative py-[clamp(32px,4.5vw,72px)]">
-      <div className="ink-wrap">
+      <div className="ink-wrap" data-thread-lane="true">
         <SectionHeading small="selected" big="WORK" />
 
         <Reveal delay={60}>
@@ -72,39 +71,47 @@ export default function Work() {
 
         <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 md:mt-16 md:gap-x-12 md:gap-y-20">
           {visible.map((w, i) => {
-            const isSite = w.category === 'stores';
-            return (
-              <div key={w.id} className="work-card" style={{ '--d': `${Math.min(i,5) * 40}ms` } as React.CSSProperties}>
-                <Link href={`/projects/${w.slug}`} className="group block" aria-label={`${w.title} details and demo video`}>
-                  <div className="relative aspect-[16/10]" data-thread-card>
-                    <div className="size-full overflow-hidden rounded-[10px] bg-(--i-ink)/5">
-                      <video
-                        src={`/videos/${w.slug}.mp4`}
-                        poster={w.thumb}
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        preload="metadata"
-                        disablePictureInPicture
-                        className="work-media pointer-events-none size-full object-cover"
-                      />
+            const external = w.kind === 'website';
+            const card = (
+              <>
+                <div className="relative aspect-[16/10]" data-thread-card>
+                  <div className="size-full p-[10px]">
+                    <div className="relative size-full overflow-hidden rounded-[10px] bg-(--i-ink)/5">
+                      {w.kind === 'app' ? (
+                        <img src={w.thumb} alt="" aria-hidden="true" className="absolute inset-0 size-full scale-125 object-cover blur-2xl" />
+                      ) : null}
+                      <img src={w.thumb} alt="" aria-hidden="true" className={`absolute inset-0 size-full ${w.kind === 'app' ? 'object-contain' : 'object-cover'}`} />
+                      <WorkPreview title={w.title} poster={w.thumb} videoUrl={w.videoUrl} fit={w.kind === 'app' ? 'contain' : 'cover'} />
                     </div>
-                    {w.icon ? <img src={w.icon} alt="" className="absolute left-3 top-3 size-9 rounded-[9px] bg-white/90 object-contain p-1 shadow" /> : null}
-                    <InkFrame flip={i % 2 === 1} />
                   </div>
-                </Link>
-                <div className="mt-4 flex px-1">
-                  {isSite ? (
-                    <a href={w.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-(--i-ink) px-5 py-2.5 font-body text-[10px] font-semibold uppercase tracking-[0.2em] text-(--i-paper)">
-                      Visit Demo <ArrowUpRight size={12} />
-                    </a>
-                  ) : (
-                    <Link href={`/projects/${w.slug}`} className="inline-flex items-center gap-1.5 rounded-full bg-(--i-ink) px-5 py-2.5 font-body text-[10px] font-semibold uppercase tracking-[0.2em] text-(--i-paper)">
-                      View Detail <ArrowUpRight size={12} />
-                    </Link>
-                  )}
+                  <InkFrame flip={i % 2 === 1} />
                 </div>
+                <div className="mt-4 flex items-end justify-between gap-3 px-1 md:mt-6 md:gap-6">
+                  <div className="min-w-0">
+                    <p className="font-script text-[17px] leading-none text-(--i-ink)/60 md:text-[22px]">no. {String(w.no).padStart(2, '0')}</p>
+                    <h3 className="ink-display mt-2 line-clamp-2 break-words text-[clamp(1.25rem,5.4vw,1.9rem)] uppercase leading-[0.95] md:line-clamp-1 md:text-[clamp(1.9rem,3.2vw,3rem)]">{w.title}</h3>
+                    <p className="mt-2 line-clamp-2 font-body text-[9px] uppercase tracking-[0.18em] text-(--i-ink)/50 md:line-clamp-1 md:text-[10px] md:tracking-[0.28em]">{w.type}</p>
+                  </div>
+                  <span className="work-arrow mb-1 hidden size-11 shrink-0 place-items-center rounded-full border border-(--i-ink)/30 transition-colors duration-300 group-hover:bg-(--i-ink) group-hover:text-(--i-paper) sm:grid">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:rotate-45">
+                      <path d="M7 17 17 7M9 7h8v8" />
+                    </svg>
+                  </span>
+                </div>
+              </>
+            );
+
+            return (
+              <div key={w.id} className="work-card" style={{ '--d': `${Math.min(i, 5) * 40}ms` } as React.CSSProperties}>
+                {external ? (
+                  <a href={w.url} target="_blank" rel="noopener noreferrer" className="group block" aria-label={`Open ${w.title}`}>
+                    {card}
+                  </a>
+                ) : (
+                  <Link href={`/apps/${w.slug}`} className="group block" aria-label={`${w.title} app details`}>
+                    {card}
+                  </Link>
+                )}
               </div>
             );
           })}

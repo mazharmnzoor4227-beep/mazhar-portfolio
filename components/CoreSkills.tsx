@@ -127,7 +127,7 @@ export default function CoreSkills() {
 
   return (
     <section id="skills" ref={rootRef} className="relative py-[clamp(32px,4.5vw,72px)]">
-      <div className="ink-wrap">
+      <div className="ink-wrap" data-thread-lane="true">
         <SectionHeading small="core" big="SKILLS" />
 
         <Reveal className="relative mx-auto mt-12 hidden h-[370px] max-w-[1112px] md:mt-16 md:block">

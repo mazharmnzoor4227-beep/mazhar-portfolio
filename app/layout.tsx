@@ -74,6 +74,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="ink-site relative overflow-x-clip">
             <svg width="0" height="0" className="pointer-events-none absolute" aria-hidden="true">
               <defs>
+                <filter id="ink-bleed" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="18" />
+                </filter>
                 <filter id="ink-distress" x="-5%" y="-5%" width="110%" height="110%" colorInterpolationFilters="sRGB">
                   <feTurbulence type="fractalNoise" baseFrequency="0.064" numOctaves="3" seed="3" result="grain" />
                   <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 0 0 0 -2.1" result="pits" />

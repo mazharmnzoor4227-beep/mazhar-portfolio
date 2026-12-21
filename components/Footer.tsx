@@ -16,7 +16,10 @@ export default function Footer({ variant = 'home' }: { variant?: Variant }) {
   const whatIDo = variant === 'post' ? site.whatIDo.slice(0, 4) : site.whatIDo;
   const year = new Date().getFullYear();
   return (
-    <footer data-thread-end="true" className="ink-foot relative isolate overflow-hidden">
+    <footer data-thread-end="true" className="ink-foot relative isolate overflow-hidden bg-(--i-foot-bg)">
+      <span aria-hidden="true" className="ink-foot-mark pointer-events-none absolute inset-0 -z-10 grid select-none place-items-center whitespace-nowrap uppercase leading-none" style={{ fontSize: '31vw', lineHeight: 0.8 }}>
+        {site.wordmark}
+      </span>
       <div className="font-plex mx-auto max-w-[1200px] px-4 pb-8 pt-16 sm:px-8 sm:pt-20 lg:px-12 xl:px-16">
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-[0.75fr_1fr_2.25fr] lg:gap-x-12">
           <div>

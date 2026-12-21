@@ -51,17 +51,17 @@
   --i-foot-hover: #16191b;
   --i-foot-mark-a: #64697326;
   --i-foot-mark-b: #bbccd726;
-  --i-foot-icon: invert(1);
+  --i-foot-icon: none;
   --title-cap: clamp(56px, 10.5vw, 160px);
 }
 :root[data-ink-theme="dark"] {
   --i-paper: #0b0a09;
   --i-ink: #f2eee6;
-  --i-foot-bg: #0b0a09;
-  --i-foot-fg: #f2eee6;
-  --i-foot-hover: #1a1712;
-  --i-foot-mark-a: #f2eee614;
-  --i-foot-mark-b: #f2eee60a;
+  --i-foot-bg: #f3f3f3;
+  --i-foot-fg: #28261f;
+  --i-foot-hover: #e9e6e4;
+  --i-foot-mark-a: #9b968c2e;
+  --i-foot-mark-b: #44332826;
   --i-foot-icon: invert(1);
 }
 .ink-site {
@@ -138,18 +138,28 @@
 /* ---------------- Hero ---------------- */
 .ink-stage {
   --cap: min(28svh, 26vw);
-  --photo-h: 56svh;
-  --cap-top: calc(100svh - var(--photo-h) * 0.951 - var(--cap) * 0.62);
-  --head-top: calc(var(--cap-top) + var(--cap) * 0.62);
+  --photo-h: max(calc(var(--cap) * 3.4), 70svh);
+  --cap-top: max(17svh, calc(100svh - var(--photo-h) * 0.951 - var(--cap) * 0.47));
+  --head-top: calc(var(--cap-top) + var(--cap) * 0.47);
   --photo-top: calc(var(--head-top) - var(--photo-h) * 0.049);
-  --fade: 14svh;
+  --fade: 12svh;
   isolation: isolate;
 }
-@media (min-width: 768px) {
+@media (orientation: portrait) {
   .ink-stage {
     --cap: min(28svh, 27vw);
     --photo-h: 68svh;
-    --fade: 16svh;
+    --cap-top: calc(100svh - var(--photo-h) * 0.951 - var(--cap) * 0.62);
+    --head-top: calc(var(--cap-top) + var(--cap) * 0.62);
+    --fade: 7svh;
+  }
+}
+@media (max-width: 767px) and (orientation: portrait) {
+  .ink-stage {
+    --cap: 26vw;
+    --cap-top: calc(64px + var(--cap) * 0.41);
+    --head-top: calc(var(--cap-top) + var(--cap) * 1.72 + 64px);
+    --photo-h: calc((100svh - var(--head-top)) / 0.951);
   }
 }
 
@@ -213,7 +223,7 @@
   top: var(--photo-top);
   height: var(--photo-h);
   aspect-ratio: 1254 / 1186;
-  transform: translateX(-51.5%);
+  transform: translateX(-55.8%);
   z-index: 2;
   pointer-events: none;
   will-change: transform;
@@ -221,10 +231,9 @@
 .ink-photo {
   position: absolute;
   inset: 0;
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+  --to-screen-bottom: calc(100svh - var(--photo-top));
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--to-screen-bottom) - var(--fade)), transparent var(--to-screen-bottom));
+  mask-image: linear-gradient(to bottom, #000 calc(var(--to-screen-bottom) - var(--fade)), transparent var(--to-screen-bottom));
 }
 .ink-photo img { width: 100%; height: 100%; max-width: none; display: block; user-select: none; }
 .ink-glow {
@@ -244,8 +253,11 @@
   width: calc(var(--photo-h) * 0.7);
   height: calc(var(--photo-h) * 0.5);
   transform: translateX(-50%);
-  background: radial-gradient(ellipse 50% 50% at 50% 45%, var(--i-paper) 0%, color-mix(in srgb, var(--i-paper) 60%, transparent) 38%, transparent 72%);
+  background: radial-gradient(ellipse 50% 50% at 50% 45%, color-mix(in srgb, var(--i-paper) 92%, transparent) 0%, color-mix(in srgb, var(--i-paper) 60%, transparent) 38%, transparent 72%);
   pointer-events: none;
+}
+:root[data-ink-theme="dark"] .ink-haze {
+  background: radial-gradient(50% 50% at 50% 45%, #ffd6a857 0%, #ffc48c29 38%, #ffba8200 72%);
 }
 
 .ink-scroll-cue { animation: 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite ink-scroll-cue; }
@@ -424,7 +436,7 @@
 }
 
 .ink-figure-inner { position: absolute; inset: 0; will-change: transform; }
-.ink-phone-labels { top: calc(var(--cap-top) + var(--cap) * 1.28); text-shadow: 0 0 18px var(--i-paper), 0 0 18px var(--i-paper); z-index: 20; pointer-events: auto; }
+.ink-phone-labels { top: calc(var(--cap-top) + var(--cap) * 1.72); text-shadow: 0 0 18px var(--i-paper), 0 0 18px var(--i-paper); z-index: 20; pointer-events: auto; }
 
 @media (hover: hover) and (pointer: fine) {
   .group:hover .contact-icon { background: var(--i-ink); color: var(--i-paper); }
@@ -438,26 +450,58 @@
 @property --fill { syntax: '<percentage>'; inherits: true; initial-value: 100%; }
 
 
-@media (max-width: 767px) {
-  .ink-stage { --cap-top: 10svh; }
-  .ink-phone-labels { top: 34.5svh; }
-}
-@media (min-width: 768px) {
-  .ink-splatter { width: min(1120px, 84vw); }
-}
-
-@media (max-width: 767px) {
-  .ink-stage { --photo-h: 50svh; --photo-top: 46svh; }
-}
-
-/* Phone performance + footer fix (2026-12-19 feedback round) */
 .ink-site { overflow-x: clip; }
-.ink-photo img { filter: brightness(0.72) contrast(1.08) saturate(0.85); }
 @media (max-width: 767px) {
-  .ink-heading .head-big, .ink-hero-title .ink-grain-text { filter: none; }
   .reveal { filter: none; transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1) var(--rd,0ms), transform 0.7s cubic-bezier(0.16,1,0.3,1) var(--rd,0ms); }
   .work-card { animation-duration: 0.45s; }
 }
 
 .work-media { filter: none; }
-.group:hover .work-media { filter: none; }
+.group:hover .work-media { filter: none; transform: scale(1.03); }
+
+/* SVG ink draw */
+.hero-ink-bleed { opacity: 0; }
+.hero-ink.is-drawn .hero-ink-bleed { animation: ink-bleed-in 2.4s ease 2.7s both; }
+.hero-ink-letter { stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0; }
+.hero-ink.is-drawn .hero-ink-letter {
+  animation: ink-stroke 1.4s cubic-bezier(0.65, 0, 0.35, 1) calc(1.3s + var(--i) * 0.22s) forwards,
+    ink-fill 1.2s ease-in-out calc(2.7s + var(--i) * 0.15s) forwards;
+}
+.hero-ink-flourish { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.hero-ink.is-drawn .hero-ink-flourish { animation: ink-stroke var(--dur, 1.3s) cubic-bezier(0.16, 1, 0.3, 1) var(--at, 3.3s) forwards, ink-appear 0.01s linear var(--at, 3.3s) forwards; }
+.hero-ink-pop, .hero-ink-star, .hero-ink-dot { opacity: 0; transform-box: fill-box; transform-origin: 50%; }
+.hero-ink.is-drawn .hero-ink-pop { animation: ink-pop 0.45s cubic-bezier(0.16, 1, 0.3, 1) var(--at, 3.3s) forwards; }
+.hero-ink.is-drawn .hero-ink-star { animation: ink-star 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--at, 3.3s) forwards; }
+.hero-ink.is-drawn .hero-ink-dot { animation: ink-dot 0.35s cubic-bezier(0.16, 1, 0.3, 1) var(--at, 3.3s) forwards; }
+.hero-ink-needle { transform-box: fill-box; }
+.hero-ink.is-drawn .hero-ink-needle { animation: ink-needle 1s cubic-bezier(0.16, 1, 0.3, 1) var(--at, 3.4s) forwards; }
+.hero-ink-script { opacity: 0; }
+.hero-ink.is-drawn .hero-ink-script { animation: ink-script 0.9s ease 4s forwards; }
+
+.heading-ink-bleed { opacity: 0; }
+.is-drawn .heading-ink-bleed { animation: ink-bleed-in 1.6s ease 0.8s both; }
+.heading-ink-letter { stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0; }
+.is-drawn .heading-ink-letter {
+  animation: ink-stroke 1s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i) * 0.11s) forwards,
+    ink-fill 0.8s ease-in-out calc(0.55s + var(--i) * 0.09s) forwards;
+}
+.heading-ink-script, .heading-ink-star, .heading-ink-dot { opacity: 0; }
+.is-drawn .heading-ink-script { animation: ink-script 0.7s ease 0.6s forwards; }
+.is-drawn .heading-ink-star { animation: ink-star 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.05s forwards; }
+.is-drawn .heading-ink-dot { animation: ink-dot 0.35s ease 0.9s forwards; }
+
+@keyframes ink-stroke { to { stroke-dashoffset: 0; } }
+@keyframes ink-fill { to { fill-opacity: 1; } }
+@keyframes ink-bleed-in { to { opacity: 0.12; } }
+@keyframes ink-appear { to { opacity: 1; } }
+@keyframes ink-pop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+@keyframes ink-star { from { opacity: 0; transform: scale(0) rotate(-90deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes ink-dot { to { opacity: 0.85; } }
+@keyframes ink-needle { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes ink-script { to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ink-letter, .heading-ink-letter { stroke-dashoffset: 0; fill-opacity: 1; }
+  .hero-ink-bleed, .heading-ink-bleed { opacity: 0.12; }
+  .hero-ink-flourish, .hero-ink-pop, .hero-ink-star, .hero-ink-dot, .hero-ink-script, .heading-ink-script, .heading-ink-star, .heading-ink-dot { opacity: 1; stroke-dashoffset: 0; }
+}

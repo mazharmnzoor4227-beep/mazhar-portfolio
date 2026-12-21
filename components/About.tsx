@@ -6,7 +6,7 @@ import { Mountain, Star } from './Icons';
 export default function About() {
   return (
     <section id="about" className="relative py-[clamp(32px,4.5vw,72px)]">
-      <div className="ink-wrap">
+      <div className="ink-wrap" data-thread-lane="true">
         <SectionHeading small="about" big="ME" />
 
         <Reveal className="mt-14 text-center" delay={80}>
