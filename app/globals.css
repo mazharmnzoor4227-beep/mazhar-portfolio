@@ -7,7 +7,6 @@
     --font-serif-accent: var(--font-instrument), ui-serif, Georgia, serif;
     --font-script: var(--font-parisienne), cursive;
     --font-ink-display: var(--font-ink-display), var(--font-instrument), serif;
-    --font-samarkan: var(--font-samarkan), sans-serif;
   }
 
   html {
@@ -408,10 +407,10 @@
   transition: background-color 350ms ease, color 350ms ease, border-color 350ms ease;
 }
 .ink-foot-mark {
-  font-family: var(--font-samarkan);
-  font-weight: 400;
-  font-size: clamp(92px, 28vw, 280px);
-  letter-spacing: -0.04em;
+  font-family: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(64px, 17vw, 190px);
+  letter-spacing: 0.04em;
   background-image: linear-gradient(180deg, var(--i-foot-mark-a) 0%, var(--i-foot-mark-b) 100%);
   -webkit-background-clip: text;
   background-clip: text;

@@ -16,7 +16,6 @@ const instrument = localFont({
 const plex = localFont({ src: './fonts/ibm-plex-sans.woff2', weight: '400 700', variable: '--font-plex', display: 'swap' });
 const parisienne = localFont({ src: './fonts/parisienne.woff', weight: '400', variable: '--font-parisienne', display: 'swap' });
 const inkDisplay = localFont({ src: './fonts/ink-display.woff', weight: '400', variable: '--font-ink-display', display: 'swap' });
-const samarkan = localFont({ src: './fonts/samarkan.ttf', weight: '400', variable: '--font-samarkan', display: 'swap' });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
@@ -52,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${grotesk.variable} ${instrument.variable} ${parisienne.variable} ${plex.variable} ${inkDisplay.variable} ${samarkan.variable}`}
+      className={`${grotesk.variable} ${instrument.variable} ${parisienne.variable} ${plex.variable} ${inkDisplay.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: initScript }} />
