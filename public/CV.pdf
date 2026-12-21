@@ -1,0 +1,119 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R >> >> /Annots [8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R] >>
+endobj
+4 0 obj
+<< /Length 3755 >>
+stream
+BT /F2 30 Tf 48 788 Td (Mazhar Ansari) Tj ET
+BT /F3 13 Tf 48 764 Td (App & Web Developer - Karachi, Pakistan) Tj ET
+BT /F1 10.5 Tf 48 744 Td (GitHub: github.com/mazharmnzoor4227-beep    Instagram: @mazhar_ansari34) Tj ET
+0.75 g 48 730 m 547 730 l 0.7 w S 0 g
+BT /F2 12 Tf 48 706 Td (PROFILE) Tj ET
+0.75 g 48 698 m 547 698 l 0.7 w S 0 g
+BT /F1 10.5 Tf 48 678 Td (App and web developer based in Karachi, Pakistan. I build Android AI agent apps,) Tj ET
+BT /F1 10.5 Tf 48 663 Td (e-commerce stores and clean, fast interfaces - designed, built, tested on real) Tj ET
+BT /F1 10.5 Tf 48 648 Td (phones and shipped end to end. Everything I ship is real and working: no demo) Tj ET
+BT /F1 10.5 Tf 48 633 Td (features, no placeholder screens.) Tj ET
+BT /F2 12 Tf 48 612 Td (SKILLS) Tj ET
+0.75 g 48 604 m 547 604 l 0.7 w S 0 g
+BT /F1 10.5 Tf 48 584 Td (Android apps \(Kotlin / Flutter\)  -  AI agents & phone control  -  React / Next.js) Tj ET
+BT /F1 10.5 Tf 48 569 Td (UI/UX design  -  E-commerce stores  -  Firebase & Supabase  -  Cloudflare) Tj ET
+BT /F1 10.5 Tf 48 554 Td (Video & motion graphics  -  GitHub Actions CI / APK releases) Tj ET
+BT /F2 12 Tf 48 533 Td (SELECTED WORK) Tj ET
+0.75 g 48 525 m 547 525 l 0.7 w S 0 g
+BT /F2 11 Tf 48 505 Td (KODA - Android AI agent app) Tj ET
+BT /F1 9.5 Tf 228.8 505 Td (github.com/mazharmnzoor4227-beep/koda-app) Tj ET
+BT /F1 10.5 Tf 48 490 Td (Coding agents, real service connectors and full phone control in one free app.) Tj ET
+BT /F1 10.5 Tf 48 475.5 Td (One spoken command completes a whole task across apps; live voice call included.) Tj ET
+BT /F2 11 Tf 48 454.0 Td (Axion Next - agentic Android app) Tj ET
+BT /F1 9.5 Tf 260.8 454.0 Td (github.com/mazharmnzoor4227-beep/axion-next) Tj ET
+BT /F1 10.5 Tf 48 439.0 Td (Agent app with working connectors, uploads and animated avatar; audited so) Tj ET
+BT /F1 10.5 Tf 48 424.5 Td (every feature shown actually works.) Tj ET
+BT /F2 11 Tf 48 403.0 Td (Clawora Beauty - own e-commerce store) Tj ET
+BT /F1 9.5 Tf 292.8 403.0 Td (claworabeauty.store) Tj ET
+BT /F1 10.5 Tf 48 388.0 Td (Beauty store designed, built and run by me: 79 products, uniform imagery,) Tj ET
+BT /F1 10.5 Tf 48 373.5 Td (COD checkout for Pakistan, fast on mid-range phones and mobile data.) Tj ET
+BT /F2 11 Tf 48 352.0 Td (The Men's Fashion - client e-commerce store) Tj ET
+BT /F1 9.5 Tf 331.2 352.0 Td (themensfashion.shop) Tj ET
+BT /F1 10.5 Tf 48 337.0 Td (Client fashion store: catalogue, ordering and admin, black-and-white design.) Tj ET
+BT /F2 11 Tf 48 315.5 Td (Whitening Plus - client e-commerce store) Tj ET
+BT /F1 9.5 Tf 312.0 315.5 Td (whiteningplus.shop) Tj ET
+BT /F1 10.5 Tf 48 300.5 Td (Client store on Next.js + Supabase, deployed on Cloudflare.) Tj ET
+BT /F2 11 Tf 48 279.0 Td (Joyride \(Gemini fork\) - phone-control agent) Tj ET
+BT /F1 9.5 Tf 331.2 279.0 Td (github.com/mazharmnzoor4227-beep/joyride) Tj ET
+BT /F1 10.5 Tf 48 264.0 Td (Fork of the open-source Joyride agent, re-wired to a free Gemini key with) Tj ET
+BT /F1 10.5 Tf 48 249.5 Td (silent Fast Mode and Hindi/Urdu Talk Mode.) Tj ET
+BT /F2 11 Tf 48 228.0 Td (Dukaan - shop POS & stock app) Tj ET
+BT /F1 10.5 Tf 48 213.0 Td (Stock, point of sale, udhaar ledger, expenses and profit-and-loss for a) Tj ET
+BT /F1 10.5 Tf 48 198.5 Td (masala shop, with an Urdu voice agent.) Tj ET
+BT /F2 11 Tf 48 177.0 Td (Qarify - tilawat & Urdu audio stories app) Tj ET
+BT /F1 10.5 Tf 48 162.0 Td (Focused Android listening app with a liquid-glass interface.) Tj ET
+BT /F2 12 Tf 48 140.5 Td (ALSO) Tj ET
+0.75 g 48 132.5 m 547 132.5 l 0.7 w S 0 g
+BT /F1 10.5 Tf 48 112.5 Td (Client stores and apps are tested on real mid-range Android phones before) Tj ET
+BT /F1 10.5 Tf 48 97.5 Td (delivery. Portfolio: 7frames-clone-preview.pages.dev) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [48 740 300 752] /Border [0 0 0] /A << /S /URI /URI (https://github.com/mazharmnzoor4227-beep) >> >>
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Link /Rect [312 740 470 752] /Border [0 0 0] /A << /S /URI /URI (https://instagram.com/mazhar_ansari34) >> >>
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Link /Rect [48 502 547 516] /Border [0 0 0] /A << /S /URI /URI (https://github.com/mazharmnzoor4227-beep/koda-app) >> >>
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Link /Rect [48 451.0 547 465.0] /Border [0 0 0] /A << /S /URI /URI (https://github.com/mazharmnzoor4227-beep/axion-next) >> >>
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Link /Rect [48 400.0 547 414.0] /Border [0 0 0] /A << /S /URI /URI (https://claworabeauty.store) >> >>
+endobj
+13 0 obj
+<< /Type /Annot /Subtype /Link /Rect [48 349.0 547 363.0] /Border [0 0 0] /A << /S /URI /URI (https://themensfashion.shop) >> >>
+endobj
+14 0 obj
+<< /Type /Annot /Subtype /Link /Rect [48 312.5 547 326.5] /Border [0 0 0] /A << /S /URI /URI (https://whiteningplus.shop) >> >>
+endobj
+15 0 obj
+<< /Type /Annot /Subtype /Link /Rect [48 276.0 547 290.0] /Border [0 0 0] /A << /S /URI /URI (https://github.com/mazharmnzoor4227-beep/joyride) >> >>
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000325 00000 n 
+0000004132 00000 n 
+0000004202 00000 n 
+0000004277 00000 n 
+0000004355 00000 n 
+0000004508 00000 n 
+0000004659 00000 n 
+0000004822 00000 n 
+0000004991 00000 n 
+0000005136 00000 n 
+0000005281 00000 n 
+0000005425 00000 n 
+trailer
+<< /Size 16 /Root 1 0 R /Info << /Title (Mazhar Ansari - CV) /Author (Mazhar Ansari) >> >>
+startxref
+5591
+%%EOF

@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.env*.local
+recon/raw
+recon/shots
+recon/video
+parity/*.png
+fixtures
+next-env.d.ts
+*.tsbuildinfo
+recon/
