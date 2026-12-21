@@ -149,6 +149,38 @@ export const projects: Project[] = [
       'Accessibility targeting, zoom grounding, sliders, and gestures',
     ],
   },
+  {
+    slug: 'dhun',
+    title: 'Dhun',
+    kind: 'app',
+    category: 'apps',
+    type: 'Android Music Player',
+    version: '1.0.3',
+    thumb: '/images/apps/dhun/poster.webp',
+    videoUrl: '/videos/dhun.mp4',
+    icon: '/images/apps/dhun/icon.png',
+    downloadUrl: 'https://github.com/mazharmnzoor4227-beep/dhun-app/releases/download/v1.0.3/Vibe.apk',
+    screenshots: [
+      '/images/apps/dhun/screen-1.webp',
+      '/images/apps/dhun/screen-2.webp',
+      '/images/apps/dhun/screen-3.webp',
+      '/images/apps/dhun/screen-4.webp',
+      '/images/apps/dhun/screen-5.webp',
+    ],
+    summary: 'A music player for Android.',
+    details: [
+      'Dhun is a music player for Android, developed by Mazhar Ansari.',
+      'Home shows recently played tracks and playlists. Search covers moods, genres, songs, albums, and lyrics, and Library keeps songs, playlists, local files, and downloads together.',
+    ],
+    features: [
+      'Home with recently played tracks and playlists',
+      'Search moods, genres, songs, albums, and lyrics',
+      'Library for songs, playlists, local and downloaded music',
+      'Full-screen player with synced lyrics',
+      'Scratch-off profile card',
+      'Rooms for listening together',
+    ],
+  },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
