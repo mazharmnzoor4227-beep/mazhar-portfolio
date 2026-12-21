@@ -29,7 +29,7 @@ export const work: WorkItem[] = projects.map((p, i) => ({
   type: p.type,
   category: p.category,
   kind: p.kind,
-  url: p.kind === 'website' ? (p.demoUrl ?? '#') : `/apps/${p.slug}`,
+  url: p.kind === 'website' ? (p.liveUrl ?? p.demoUrl ?? '#') : `/apps/${p.slug}`,
   slug: p.slug,
   thumb: p.thumb,
   videoUrl: p.videoUrl,
