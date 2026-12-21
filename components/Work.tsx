@@ -63,9 +63,9 @@ export default function Work() {
         <div className="sr-only" aria-live="polite">{visible.length} projects shown</div>
 
         {apps ? (
-          <div className="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-12 md:mt-16 md:gap-x-12 md:gap-y-16">
+          <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
             {visible.map((w, i) => (
-              <div key={w.id} className="work-card w-[min(100%,220px)]" style={{ '--d': `${Math.min(i, 5) * 40}ms` } as React.CSSProperties}>
+              <div key={w.id} className="work-card min-w-0" style={{ '--d': `${Math.min(i, 5) * 40}ms` } as React.CSSProperties}>
                 <Link href={`/apps/${w.slug}`} className="group block" aria-label={`${w.title} app details`}>
                   <div className="phone-card" data-thread-card>
                     <div className="phone-bezel">
@@ -75,9 +75,9 @@ export default function Work() {
                       </div>
                     </div>
                   </div>
-                  <div className="mt-4 flex items-start gap-3 px-1">
+                  <div className="mt-3 flex items-start gap-2 px-0.5 sm:mt-4 sm:gap-3 sm:px-1">
                     {w.icon ? (
-                      <img src={w.icon} alt="" className="mt-0.5 size-9 shrink-0 rounded-[10px] bg-white/90 object-contain p-1" />
+                      <img src={w.icon} alt="" className="mt-0.5 size-8 shrink-0 rounded-[9px] object-cover sm:size-9 sm:rounded-[10px]" />
                     ) : (
                       <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-[10px] border border-(--i-ink)/20 font-script text-[20px]">{w.title.slice(0, 1)}</span>
                     )}

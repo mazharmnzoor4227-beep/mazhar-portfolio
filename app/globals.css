@@ -485,7 +485,7 @@
 .phone-card { display: flex; justify-content: center; }
 .phone-bezel {
   position: relative;
-  width: min(100%, 220px);
+  width: min(100%, 240px);
   margin-inline: auto;
   border-radius: 28px;
   border: 1.5px solid color-mix(in oklab, var(--i-ink) 28%, transparent);
@@ -493,7 +493,6 @@
   padding: 10px 8px 12px;
   box-shadow: 0 16px 40px color-mix(in oklab, var(--i-ink) 10%, transparent);
 }
-.phone-bezel-lg { width: min(100%, 280px); padding: 12px 10px 14px; border-radius: 34px; }
 .phone-notch {
   position: absolute;
   top: 16px;
