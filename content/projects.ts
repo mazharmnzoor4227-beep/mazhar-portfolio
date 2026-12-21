@@ -1,3 +1,6 @@
+// See PORTFOLIO_ADD_GUIDE.md before adding a Website or App.
+// Never add demo/placeholder projects — keep only real work Mazhar provides.
+
 export type ProjectKind = 'app' | 'website';
 
 export type Project = {
@@ -20,7 +23,6 @@ export type Project = {
   features: string[];
 };
 
-const shot = (n: number) => `/images/work/work-${String(n).padStart(2, '0')}.svg`;
 const poster = (slug: string) => `/images/work/${slug}.webp`;
 
 export const projects: Project[] = [
@@ -116,64 +118,36 @@ export const projects: Project[] = [
     features: ['510 React components', '89 React Native components', 'Live preview on every page', 'shadcn CLI and MCP install'],
   },
   {
-    slug: 'koda', title: 'KODA', kind: 'app', category: 'apps', type: 'Android AI Agent / Phone Control', version: 'Test build',
-    thumb: shot(1), videoUrl: '/videos/koda.mp4',
-    downloadUrl: 'https://github.com/mazharmnzoor4227-beep/koda-app/releases',
-    screenshots: [shot(1)],
-    summary: 'An Android AI agent app that brings coding agents and full phone control together — free to use, built for real phones.',
-    details: [
-      'Most AI apps on a phone can only chat. KODA is built to actually do the work: talk to coding agents, connect real services, and control the phone itself — open apps, read the screen, tap, type and finish a whole task from one spoken command.',
-      'Every feature shown in the app has to work for real: no demo connectors, no fake connected states. Chat and the live voice call work on device, tested on a real mid-range Android phone on mobile data.',
+    slug: 'joyride',
+    title: 'Joyride',
+    kind: 'app',
+    category: 'apps',
+    type: 'Android Voice & Screen Assistant',
+    version: '0.2.5-opensky',
+    thumb: '/images/apps/joyride/poster.webp',
+    videoUrl: '/videos/joyride.mp4',
+    icon: '/images/apps/joyride/icon.png',
+    downloadUrl: 'https://github.com/mazharmnzoor4227-beep/joyride/releases/download/gemini-test-latest/opensky-test-signed.apk',
+    screenshots: [
+      '/images/apps/joyride/screen-1.webp',
+      '/images/apps/joyride/screen-2.webp',
+      '/images/apps/joyride/screen-3.webp',
+      '/images/apps/joyride/screen-4.webp',
+      '/images/apps/joyride/screen-5.webp',
     ],
-    features: ['Coding agents inside the app with real sign-in', 'Phone control: one command, whole task done', 'Live voice call + read-aloud in every chat', 'Free main-chat model, no key needed'],
-  },
-  {
-    slug: 'axion-next', title: 'Axion Next', kind: 'app', category: 'apps', type: 'Agentic Android App', version: 'Test build',
-    thumb: shot(3), videoUrl: '/videos/axion-next.mp4',
-    downloadUrl: 'https://github.com/mazharmnzoor4227-beep/axion-next',
-    screenshots: [shot(3)],
-    summary: 'An agentic Android app with working connectors, uploads and an animated avatar.',
+    summary: 'Android voice and screen assistant powered by the Google Gemini Live API using your own Google AI Studio API key.',
     details: [
-      'Axion Next is an AI agent app for Android: connect Google services and other tools, attach files the agent actually reads, and chat with an animated avatar that reacts while it works.',
-      'The app was audited feature by feature so everything shown in the UI really works — connectors connect and answer when called.',
+      'Joyride is an Android voice and screen assistant powered by the Google Gemini Live API using your own Google AI Studio API key. It requires an ARM64 phone running Android 13 or later.',
+      'Fast Mode is completely silent execution: no voice replies, no questions, and no on-screen status text. Talk Mode is natural Hindi / Urdu voice conversation while commands run on the phone.',
     ],
-    features: ['Real Google/service connectors', 'Uploads the agent reads', 'Animated avatar (real WebGL)', 'History in drawer, clean Home'],
-  },
-  {
-    slug: 'joyride', title: 'Joyride', kind: 'app', category: 'apps', type: 'Phone-Control Agent / Gemini Fork', version: 'Test build',
-    thumb: shot(6), videoUrl: '/videos/joyride.mp4',
-    downloadUrl: 'https://github.com/mazharmnzoor4227-beep/joyride',
-    screenshots: [shot(6)],
-    summary: 'A phone-control agent forked to run on a free Gemini key — Fast Mode silent, Talk Mode voice.',
-    details: [
-      'Joyride is a fork of an open-source Skydive-style Android agent, rebuilt to run on your own free Gemini API key instead of a paid ChatGPT plan.',
-      'Fast Mode executes silently with only an on-screen status line; Talk Mode answers in Hindi/Urdu voice while it works.',
+    features: [
+      'Fast Mode: silent execution',
+      'Talk Mode: Hindi / Urdu voice conversation',
+      'Own Google AI Studio API key',
+      'Far-field microphone pipeline',
+      'Task memory and MediaStore tracking',
+      'Accessibility targeting, zoom grounding, sliders, and gestures',
     ],
-    features: ['Own free Gemini key (BYOK)', 'Fast Mode: silent execution', 'Talk Mode: Hindi/Urdu voice', 'Accessibility screen control'],
-  },
-  {
-    slug: 'dukaan', title: 'Dukaan', kind: 'app', category: 'apps', type: 'Shop POS & Stock App',
-    thumb: shot(7), videoUrl: '/videos/dukaan.mp4',
-    downloadUrl: 'https://github.com/mazharmnzoor4227-beep',
-    screenshots: [shot(7)],
-    summary: 'A complete shop app — stock, point of sale, udhaar ledger, expenses and profit.',
-    details: [
-      'Dukaan is built for a real masala shop: stock in and out, counter billing, customer udhaar (credit) ledger, daily expenses and profit/loss — in simple English UI with rupees.',
-      'Made for shopkeepers who run everything from one phone.',
-    ],
-    features: ['Stock + POS billing', 'Udhaar ledger', 'Expenses & P&L', 'English UI, Rs pricing'],
-  },
-  {
-    slug: 'qarify', title: 'Qarify', kind: 'app', category: 'apps', type: 'Tilawat & Urdu Audio Stories App',
-    thumb: shot(8), videoUrl: '/videos/qarify.mp4',
-    downloadUrl: 'https://github.com/mazharmnzoor4227-beep',
-    screenshots: [shot(8)],
-    summary: 'A focused Android app for Quran tilawat and Urdu audio stories.',
-    details: [
-      'Qarify does two things well: Quran tilawat listening and Urdu audio stories, in a clean liquid-glass interface.',
-      'No clutter, no ads-first design — just listening, fast on modest phones.',
-    ],
-    features: ['Tilawat player', 'Urdu audio stories', 'Liquid-glass UI', 'Lightweight Android app'],
   },
 ];
 
