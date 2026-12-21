@@ -66,7 +66,7 @@ export default async function AppDetailPage({ params }: { params: Promise<Params
           </Reveal>
 
           <Reveal delay={120} className="mt-12">
-            <AppPreview title={project.title} poster={project.screenshots[0] ?? project.thumb} videoUrl={project.videoUrl} icon={project.icon} />
+            <AppPreview title={project.title} poster={project.thumb} videoUrl={project.videoUrl} icon={project.icon} />
           </Reveal>
 
           <Reveal delay={140} className="mx-auto mt-10 max-w-4xl">

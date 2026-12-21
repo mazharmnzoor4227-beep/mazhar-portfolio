@@ -63,9 +63,9 @@ export default function Work() {
         <div className="sr-only" aria-live="polite">{visible.length} projects shown</div>
 
         {apps ? (
-          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 md:mt-16 md:grid-cols-3 md:gap-x-10 md:gap-y-16 lg:grid-cols-5">
+          <div className="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-12 md:mt-16 md:gap-x-12 md:gap-y-16">
             {visible.map((w, i) => (
-              <div key={w.id} className="work-card" style={{ '--d': `${Math.min(i, 5) * 40}ms` } as React.CSSProperties}>
+              <div key={w.id} className="work-card w-[min(100%,220px)]" style={{ '--d': `${Math.min(i, 5) * 40}ms` } as React.CSSProperties}>
                 <Link href={`/apps/${w.slug}`} className="group block" aria-label={`${w.title} app details`}>
                   <div className="phone-card" data-thread-card>
                     <div className="phone-bezel">
