@@ -1,7 +1,16 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Play } from './Icons';
+
+function armVideo(video: HTMLVideoElement) {
+  video.defaultMuted = true;
+  video.muted = true;
+  video.playsInline = true;
+  video.setAttribute('muted', '');
+  video.setAttribute('playsinline', '');
+  video.setAttribute('webkit-playsinline', '');
+}
 
 /**
  * Demo video player. Plays public/videos/<slug>.mp4 when the compressed
@@ -9,7 +18,9 @@ import { Play } from './Icons';
  * in the same frame (no broken player).
  */
 export default function ProjectVideo({ src, poster, title }: { src: string; poster: string; title: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [missing, setMissing] = useState(false);
+
   useEffect(() => {
     let live = true;
     fetch(src, { method: 'HEAD' })
@@ -17,6 +28,24 @@ export default function ProjectVideo({ src, poster, title }: { src: string; post
       .catch(() => { if (live) setMissing(true); });
     return () => { live = false; };
   }, [src]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || missing) return;
+    const play = () => {
+      armVideo(video);
+      video.play().catch(() => {});
+    };
+    armVideo(video);
+    play();
+    video.addEventListener('loadedmetadata', play);
+    video.addEventListener('canplay', play);
+    return () => {
+      video.removeEventListener('loadedmetadata', play);
+      video.removeEventListener('canplay', play);
+    };
+  }, [missing, src]);
+
   if (missing) {
     return (
       <div className="relative aspect-video overflow-hidden rounded-[12px] bg-[#14120f]">
@@ -34,12 +63,15 @@ export default function ProjectVideo({ src, poster, title }: { src: string; post
   }
   return (
     <video
+      ref={(el) => {
+        videoRef.current = el;
+        if (el) armVideo(el);
+      }}
       src={src}
       poster={poster}
       autoPlay
       muted
       loop
-      controls
       playsInline
       preload="auto"
       className="aspect-video w-full rounded-[12px] bg-black object-contain"

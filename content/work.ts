@@ -16,10 +16,9 @@ export type WorkItem = {
   icon?: string;
 };
 
-export const workCategories: { id: WorkCategory | 'all'; label: string }[] = [
-  { id: 'all', label: 'All' },
+export const workCategories: { id: WorkCategory; label: string }[] = [
+  { id: 'stores', label: 'Websites' },
   { id: 'apps', label: 'Apps' },
-  { id: 'stores', label: 'Stores & Web' },
 ];
 
 export const work: WorkItem[] = projects.map((p, i) => ({
@@ -36,5 +35,5 @@ export const work: WorkItem[] = projects.map((p, i) => ({
   icon: p.icon,
 }));
 
-export const workCounts = (category: WorkCategory | 'all') =>
-  category === 'all' ? work.length : work.filter((w) => w.category === category).length;
+export const workCounts = (category: WorkCategory) =>
+  work.filter((w) => w.category === category).length;

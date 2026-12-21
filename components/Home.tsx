@@ -7,7 +7,6 @@ import About from './About';
 import CoreSkills from './CoreSkills';
 import Work from './Work';
 import Components from './Components';
-import BlogTeasers from './BlogTeasers';
 import Contact from './Contact';
 import Footer from './Footer';
 import PageThread from './PageThread';
@@ -26,7 +25,6 @@ export default function Home() {
         <CoreSkills />
         <Work />
         <Components />
-        <BlogTeasers />
         <Contact />
       </main>
       <Footer variant="home" />
