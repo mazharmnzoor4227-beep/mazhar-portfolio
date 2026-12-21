@@ -8,7 +8,7 @@ export default function YouTube() {
   const [featured, ...rest] = site.buildLog.videos;
   return (
     <section id="videos" className="relative py-[clamp(32px,4.5vw,72px)]">
-      <div className="ink-wrap">
+      <div className="ink-wrap" data-thread-lane="true">
         <SectionHeading small="build" big="LOG" />
 
         <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-[1.4fr_1fr] md:gap-12">

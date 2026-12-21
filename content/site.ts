@@ -65,9 +65,9 @@ export const site = {
     channel: 'https://github.com/mazharmnzoor4227-beep',
     cta: 'More on GitHub',
     videos: [
-      { label: 'Android · AI Agent', title: 'Building KODA — coding agents and phone control, free', url: '/projects/koda', thumb: '/images/youtube/video-01.svg' },
-      { label: 'E-commerce · Live Store', title: 'Clawora Beauty — my own store, live at claworabeauty.store', url: '/projects/clawora-beauty', thumb: '/images/youtube/video-02.svg' },
-      { label: 'Phone Control · Gemini', title: 'Joyride fork — a phone-control agent on a free Gemini key', url: '/projects/joyride', thumb: '/images/youtube/video-03.svg' },
+      { label: 'Android · AI Agent', title: 'Building KODA — coding agents and phone control, free', url: '/apps/koda', thumb: '/images/youtube/video-01.svg' },
+      { label: 'E-commerce · Live Store', title: 'Clawora Beauty — my own store, live at claworabeauty.store', url: 'https://claworabeauty.store', thumb: '/images/youtube/video-02.svg' },
+      { label: 'Phone Control · Gemini', title: 'Joyride fork — a phone-control agent on a free Gemini key', url: '/apps/joyride', thumb: '/images/youtube/video-03.svg' },
     ],
   },
   ui: {

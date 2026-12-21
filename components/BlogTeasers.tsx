@@ -14,7 +14,7 @@ export default function BlogTeasers() {
 
   return (
     <section id="blog" className="relative py-[clamp(32px,4.5vw,72px)]">
-      <div className="ink-wrap">
+      <div className="ink-wrap" data-thread-lane="true">
         <SectionHeading small="from the" big="BLOG" />
 
         <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:mt-16 md:grid-cols-3 md:gap-x-10 md:gap-y-16">

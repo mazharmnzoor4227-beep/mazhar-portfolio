@@ -8,7 +8,7 @@ const secondaryIcons = [<GithubIcon key="gh" size={17} />, <Download key="cv" si
 export default function Contact() {
   return (
     <section id="contact" className="relative py-[clamp(32px,4.5vw,72px)] pb-[clamp(120px,12vw,180px)]">
-      <div className="ink-wrap">
+      <div className="ink-wrap" data-thread-lane="true">
         <SectionHeading small="say" big="HELLO" />
 
         <Reveal className="mx-auto mt-12 max-w-xl text-center" delay={60}>

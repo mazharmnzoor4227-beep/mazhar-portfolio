@@ -1,7 +1,7 @@
 export const dynamic = "force-static";
 import type { MetadataRoute } from 'next';
 import { posts } from '@/content/posts';
-import { caseStudies } from '@/content/caseStudies';
+import { apps } from '@/content/projects';
 import { site } from '@/content/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -16,8 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
-    ...caseStudies.map((c) => ({
-      url: `${base}/case-studies/${c.slug}`,
+    ...apps.map((p) => ({
+      url: `${base}/apps/${p.slug}`,
       lastModified: now,
       changeFrequency: 'monthly' as const,
       priority: 0.7,

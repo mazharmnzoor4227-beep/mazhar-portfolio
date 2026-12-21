@@ -15,7 +15,7 @@ const items = [
 export default function Components() {
   return (
     <section id="components" className="relative py-[clamp(32px,4.5vw,72px)]">
-      <div className="ink-wrap">
+      <div className="ink-wrap" data-thread-lane="true">
         <SectionHeading small="design" big="PARTS" />
         <Reveal delay={60}>
           <p className="mx-auto mt-10 max-w-xl text-center font-serif-accent text-[clamp(1.15rem,2vw,1.5rem)] italic leading-snug text-(--i-ink)/80">
