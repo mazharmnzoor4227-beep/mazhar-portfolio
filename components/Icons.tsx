@@ -30,12 +30,6 @@ export const ArrowRight = (p: P) => (
 export const ArrowLeft = (p: P) => (
   <svg {...base(p)}><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
 );
-export const Ellipsis = (p: P) => (
-  <svg {...base(p)}><circle cx="12" cy="5" r="1" fill="currentColor" stroke="none" /><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" /><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none" /></svg>
-);
-export const Close = (p: P) => (
-  <svg {...base(p)}><path d="M6 6l12 12M18 6 6 18" /></svg>
-);
 export const Play = ({ size = 16, ...p }: P) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden {...p}>
     <path d="M7 4.5v15l13-7.5-13-7.5Z" />
