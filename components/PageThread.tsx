@@ -13,9 +13,8 @@ type Geometry = {
 /**
  * ONE continuous scroll-drawn ink line for the whole page, like the
  * reference. It leaves the hero, waves under each section heading,
- * weaves through every skill icon, and ends in a dot above the footer.
- * There is no second line anywhere: the skills section has no line of
- * its own, this thread is the line through the icons. Small arrowheads
+ * and ends in a dot above the footer. The skills section draws its own
+ * zigzag / snake connector through the diamond anchors. Small arrowheads
  * point DOWN on the long vertical runs only — never at a wave end.
  *
  * Performance / hang fixes:
@@ -60,24 +59,6 @@ export default function PageThread() {
       const startY = Math.round(relBottom(hero) - (mobile ? 130 : 170));
       const yEnd = Math.round(relTop(footer) - 30);
 
-      // Visible skill icon centres, in order (mobile or desktop set).
-      const skillPts = ([...document.querySelectorAll('[data-skill-center]')] as HTMLElement[])
-        .filter((el) => el.offsetParent !== null)
-        .map((el) => {
-          const r = el.getBoundingClientRect();
-          return { x: Math.round(r.left - rootRect.left + r.width / 2), y: Math.round(r.top - rootRect.top + r.height / 2) };
-        })
-        .sort((a, b) => a.y - b.y || a.x - b.x);
-      // Desktop zigzag order is left-to-right, mobile snake is row order;
-      // both are already DOM order, so re-sort only if it looks wrong.
-      const domPts = ([...document.querySelectorAll('[data-skill-center]')] as HTMLElement[])
-        .filter((el) => el.offsetParent !== null)
-        .map((el) => {
-          const r = el.getBoundingClientRect();
-          return { x: Math.round(r.left - rootRect.left + r.width / 2), y: Math.round(r.top - rootRect.top + r.height / 2) };
-        });
-      const pts = domPts.length ? domPts : skillPts;
-
       const wave = (x1: number, x2: number, y: number) => {
         const seg = 6;
         let d = '';
@@ -90,17 +71,6 @@ export default function PageThread() {
         }
         return d;
       };
-      const smoothThrough = (points: { x: number; y: number }[]) => {
-        let d = '';
-        for (let i = 0; i < points.length - 1; i++) {
-          const p0 = points[Math.max(0, i - 1)], p1 = points[i], p2 = points[i + 1], p3 = points[Math.min(points.length - 1, i + 2)];
-          const c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
-          const c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
-          d += ` C ${Math.round(c1x)} ${Math.round(c1y)}, ${Math.round(c2x)} ${Math.round(c2y)}, ${p2.x} ${p2.y}`;
-        }
-        return d;
-      };
-
       let side = leftX;
       let d = `M ${Math.round(w * 0.3)} ${startY} C ${Math.round(w * 0.18)} ${startY + 40}, ${leftX} ${startY + 30}, ${leftX} ${startY + 110}`;
       const arrows: { x: number; y: number }[] = [];
@@ -116,21 +86,6 @@ export default function PageThread() {
         d += ` C ${other - dir * 90} ${y - 2}, ${other} ${y + 8}, ${other} ${y + 52}`;
         side = other;
         prevY = y + 52;
-
-        // After the SKILLS heading (index 1), the same single line weaves
-        // through every skill icon, then crosses back under the section
-        // to the side the next heading wave starts from.
-        if (i === 1 && pts.length > 1) {
-          const first = pts[0];
-          d += ` L ${side} ${first.y}`;
-          d += smoothThrough([{ x: side, y: first.y }, ...pts]);
-          const last = pts[pts.length - 1];
-          const crossY = Math.max(...pts.map((p) => p.y)) + (mobile ? 118 : 96);
-          const backX = side; // wave ended on this side; next wave starts here too after crossing back
-          d += ` C ${last.x} ${last.y + 70}, ${last.x} ${crossY}, ${Math.round((last.x + backX) / 2)} ${crossY}`;
-          d += ` C ${Math.round((last.x + backX) / 2)} ${crossY}, ${backX} ${crossY}, ${backX} ${crossY + 46}`;
-          prevY = crossY + 46;
-        }
       });
 
       d += ` L ${side} ${yEnd - 34}`;

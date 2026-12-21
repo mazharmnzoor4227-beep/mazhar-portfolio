@@ -79,7 +79,14 @@ const dots = (() => {
     { x: center, y: -380, sx: 1250, sy: 520, n: 46 },
   ];
   for (const c of clusters) {
-    for (let i = 0; i < c.n; i++) out.push({ x: c.x + n() * c.sx, y: c.y + n() * c.sy, r: 2.2 + 12 * rand() ** 4, at: 2.2 * rand() });
+    for (let i = 0; i < c.n; i++) {
+      out.push({
+        x: Math.round((c.x + n() * c.sx) * 100) / 100,
+        y: Math.round((c.y + n() * c.sy) * 100) / 100,
+        r: Math.round((2.2 + 12 * rand() ** 4) * 100) / 100,
+        at: Math.round(2.2 * rand() * 100) / 100,
+      });
+    }
   }
   return out;
 })();
@@ -187,16 +194,6 @@ export default function HeroInk({ play }: { play: boolean }) {
         />
       ))}
       <circle data-thread-anchor="true" cx={stars[1].x} cy={stars[1].y + stars[1].down} r={1} fill="none" />
-      <text
-        className="hero-ink-script"
-        x={center}
-        y={-800}
-        textAnchor="middle"
-        fill="currentColor"
-        style={{ fontFamily: 'var(--font-parisienne), cursive', fontSize: 520 }}
-      >
-        {site.wordmark}
-      </text>
     </svg>
   );
 }

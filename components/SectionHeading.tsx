@@ -24,7 +24,11 @@ export default function SectionHeading({ small, big, className = '' }: Props) {
     { x: word.x0 - 120, y: -320, sx: 130, sy: 190, n: 14 },
     { x: word.x1 + 120, y: -380, sx: 120, sy: 210, n: 16 },
     { x: (word.x0 + word.x1) / 2, y: -420, sx: (word.x1 - word.x0) * 0.55, sy: 300, n: 16 },
-  ].flatMap((c) => Array.from({ length: c.n }, () => ({ x: c.x + n() * c.sx, y: c.y + n() * c.sy, r: 2.4 + 11 * rand() ** 4 })));
+  ].flatMap((c) => Array.from({ length: c.n }, () => ({
+    x: Math.round((c.x + n() * c.sx) * 100) / 100,
+    y: Math.round((c.y + n() * c.sy) * 100) / 100,
+    r: Math.round((2.4 + 11 * rand() ** 4) * 100) / 100,
+  })));
 
   const stars = [
     { x: scriptX - 80, y: -860, r: 34 },
