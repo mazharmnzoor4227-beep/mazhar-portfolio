@@ -31,11 +31,11 @@ export const site = {
   skills: [
     { label: 'AI Agents', icon: 'spark' },
     { label: 'Android Apps', icon: 'target' },
-    { label: 'React & Next.js', icon: 'search' },
+    { label: 'Web Development', icon: 'search' },
     { label: 'UI/UX Design', icon: 'layers' },
     { label: 'E-commerce', icon: 'figma' },
-    { label: 'Firebase & Supabase', icon: 'grid' },
-    { label: 'Cloudflare & Hosting', icon: 'compass' },
+    { label: 'Backend & APIs', icon: 'grid' },
+    { label: 'Product Design', icon: 'compass' },
   ],
   contact: {
     invitation: "Let's build something real together. Reach out for collaborations, freelance work, or just to say hello.",
@@ -61,15 +61,6 @@ export const site = {
     { label: 'Blog', href: '#blog' },
     { label: 'Contact', href: '#contact' },
   ],
-  buildLog: {
-    channel: 'https://github.com/mazharmnzoor4227-beep',
-    cta: 'More on GitHub',
-    videos: [
-      { label: 'Android · AI Agent', title: 'Building KODA — coding agents and phone control, free', url: '/apps/koda', thumb: '/images/youtube/video-01.svg' },
-      { label: 'E-commerce · Live Store', title: 'Clawora Beauty — my own store, live at claworabeauty.store', url: 'https://claworabeauty.store', thumb: '/images/youtube/video-02.svg' },
-      { label: 'Phone Control · Gemini', title: 'Joyride fork — a phone-control agent on a free Gemini key', url: '/apps/joyride', thumb: '/images/youtube/video-03.svg' },
-    ],
-  },
   ui: {
     enter: 'Enter',
     soundOn: 'Sound on',
@@ -83,7 +74,6 @@ export const site = {
     seeMore: (n: number) => `see ${n} more`,
     seeLess: 'show less',
     exploreWriting: 'Explore all writing',
-    exploreChannel: 'More on GitHub',
     downloadCv: 'Download CV',
   },
 };

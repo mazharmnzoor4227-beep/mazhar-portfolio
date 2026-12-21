@@ -161,6 +161,11 @@
     --head-top: calc(var(--cap-top) + var(--cap) * 1.72 + 64px);
     --photo-h: calc((100svh - var(--head-top)) / 0.951);
   }
+  .ink-hero-script {
+    top: calc(var(--cap-top) + var(--cap) * 1.18);
+    font-size: calc(var(--cap) * 0.72);
+  }
+  .ink-phone-labels { top: calc(var(--cap-top) + var(--cap) * 2.15); }
 }
 
 .ink-hero-title {
@@ -227,6 +232,16 @@
   z-index: 2;
   pointer-events: none;
   will-change: transform;
+}
+@media (min-width: 768px) {
+  .ink-figure {
+    top: calc(var(--photo-top) + var(--cap) * 0.86);
+    height: calc(var(--photo-h) * 0.80);
+  }
+  .ink-hero-script {
+    top: calc(var(--cap-top) + var(--cap) * 0.90);
+    font-size: calc(var(--cap) * 0.48);
+  }
 }
 .ink-photo {
   position: absolute;
@@ -417,10 +432,16 @@
   align-items: center;
   text-align: center;
   width: 144px;
-  transform: translateX(-50%);
+  z-index: 2;
 }
-.skill-dot { transition: background-color 0.4s, color 0.4s, transform 0.4s; }
+.skill-dot {
+  position: relative;
+  z-index: 2;
+  background: var(--i-paper);
+  transition: background-color 0.4s, color 0.4s, transform 0.4s;
+}
 .skill-node:hover .skill-dot { background: var(--i-ink); color: var(--i-paper); transform: scale(1.08); }
+[data-skill-node] { z-index: 2; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -436,6 +457,23 @@
 }
 
 .ink-figure-inner { position: absolute; inset: 0; will-change: transform; }
+.ink-hero-script {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--cap-top) + var(--cap) * 0.78);
+  transform: translateX(-50%) rotate(-2deg);
+  z-index: 4;
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: calc(var(--cap) * 0.52);
+  line-height: 1;
+  color: var(--i-ink);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  text-shadow: 0 0 16px var(--i-paper), 0 0 16px var(--i-paper);
+}
+.ink-hero-script.is-drawn { animation: ink-script 0.9s ease 4s forwards; }
 .ink-phone-labels { top: calc(var(--cap-top) + var(--cap) * 1.72); text-shadow: 0 0 18px var(--i-paper), 0 0 18px var(--i-paper); z-index: 20; pointer-events: auto; }
 
 @media (hover: hover) and (pointer: fine) {
@@ -503,5 +541,5 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-ink-letter, .heading-ink-letter { stroke-dashoffset: 0; fill-opacity: 1; }
   .hero-ink-bleed, .heading-ink-bleed { opacity: 0.12; }
-  .hero-ink-flourish, .hero-ink-pop, .hero-ink-star, .hero-ink-dot, .hero-ink-script, .heading-ink-script, .heading-ink-star, .heading-ink-dot { opacity: 1; stroke-dashoffset: 0; }
+  .hero-ink-flourish, .hero-ink-pop, .hero-ink-star, .hero-ink-dot, .hero-ink-script, .ink-hero-script, .heading-ink-script, .heading-ink-star, .heading-ink-dot { opacity: 1; stroke-dashoffset: 0; }
 }

@@ -56,6 +56,10 @@ export default function Hero({ entered }: { entered: boolean }) {
         <HeroInk play={entered} />
       </div>
 
+      <p className={`ink-hero-script ${entered ? 'is-drawn' : ''}`} aria-hidden="true">
+        {site.lastName.toLowerCase()}
+      </p>
+
       <div className="ink-haze" aria-hidden="true" />
 
       <div ref={figureRef} className="ink-figure" aria-hidden="true">

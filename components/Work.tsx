@@ -81,7 +81,7 @@ export default function Work() {
                         <img src={w.thumb} alt="" aria-hidden="true" className="absolute inset-0 size-full scale-125 object-cover blur-2xl" />
                       ) : null}
                       <img src={w.thumb} alt="" aria-hidden="true" className={`absolute inset-0 size-full ${w.kind === 'app' ? 'object-contain' : 'object-cover'}`} />
-                      <WorkPreview title={w.title} poster={w.thumb} videoUrl={w.videoUrl} fit={w.kind === 'app' ? 'contain' : 'cover'} />
+                      <WorkPreview title={w.title} poster={w.thumb} videoUrl={w.kind === 'website' ? w.videoUrl : undefined} fit={w.kind === 'app' ? 'contain' : 'cover'} />
                     </div>
                   </div>
                   <InkFrame flip={i % 2 === 1} />

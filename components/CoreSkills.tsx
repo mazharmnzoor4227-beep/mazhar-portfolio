@@ -1,10 +1,7 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useRef, useState } from 'react';
 import { site } from '@/content/site';
-import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 
 const icons: Record<string, React.ReactNode> = {
@@ -98,107 +95,236 @@ const icons: Record<string, React.ReactNode> = {
   ),
 };
 
+const DESKTOP_XS = [0.06, 0.2063, 0.3529, 0.5, 0.6471, 0.7937, 0.94];
+const DESKTOP_YS = [250, 150, 250, 150, 250, 150, 250];
+function diamond(r: number) {
+  const i = r * 0.09;
+  const arm = r * 0.78;
+  return `M0 ${-r} Q${i} ${-i} ${arm} 0 Q${i} ${i} 0 ${r} Q${-i} ${i} ${-arm} 0 Q${-i} ${-i} 0 ${-r}Z`;
+}
 
+type Layout = {
+  mobile: boolean;
+  w: number;
+  h: number;
+  segs: string[];
+  nodes: { x: number; y: number; top: boolean }[];
+  marks: { x: number; y: number; r: number }[];
+};
 
-const tops = [250, 150, 250, 150, 250, 150, 250];
-const xs = [6.0, 20.63, 35.29, 50.0, 64.71, 79.37, 94.0];
+function buildLayout(width: number, mobile: boolean): Layout {
+  if (mobile) {
+    const w = Math.max(280, Math.round(width));
+    const left = w * 0.25;
+    const right = w * 0.75;
+    const rowY = [32, 172, 312, 452];
+    const railR = w - 2;
+    const railL = -13;
+    const nodes = [
+      { x: left, y: rowY[0], top: false },
+      { x: right, y: rowY[0], top: false },
+      { x: right, y: rowY[1], top: false },
+      { x: left, y: rowY[1], top: false },
+      { x: left, y: rowY[2], top: false },
+      { x: right, y: rowY[2], top: false },
+      { x: right, y: rowY[3], top: false },
+    ];
+    const segs = [
+      `M${railL} ${rowY[0]} L${left} ${rowY[0]}`,
+      `M${left} ${rowY[0]} L${right} ${rowY[0]}`,
+      `M${right} ${rowY[0]} H${railR - 16} Q${railR} ${rowY[0]} ${railR} ${rowY[0] + 16} V${rowY[1] - 16} Q${railR} ${rowY[1]} ${railR - 16} ${rowY[1]} H${right}`,
+      `M${right} ${rowY[1]} L${left} ${rowY[1]}`,
+      `M${left} ${rowY[1]} H${railL + 16} Q${railL} ${rowY[1]} ${railL} ${rowY[1] + 16} V${rowY[2] - 16} Q${railL} ${rowY[2]} ${railL + 16} ${rowY[2]} H${left}`,
+      `M${left} ${rowY[2]} L${right} ${rowY[2]}`,
+      `M${right} ${rowY[2]} H${railR - 16} Q${railR} ${rowY[2]} ${railR} ${rowY[2] + 16} V${rowY[3] - 16} Q${railR} ${rowY[3]} ${railR - 16} ${rowY[3]} H${right}`,
+    ];
+    const marks = nodes.map((n, i) => ({
+      x: n.x + 27,
+      y: n.y - 27,
+      r: i === 0 || i === nodes.length - 1 ? 8 : 6,
+    }));
+    return { mobile, w, h: 562, segs, nodes, marks };
+  }
+
+  const w = Math.max(640, Math.round(width));
+  const nodes = DESKTOP_XS.map((x, i) => ({ x: x * w, y: DESKTOP_YS[i], top: DESKTOP_YS[i] === 150 }));
+  const segs = [`M${-48} ${nodes[0].y} L${nodes[0].x} ${nodes[0].y}`];
+  for (let i = 0; i < nodes.length - 1; i++) {
+    segs.push(`M${nodes[i].x} ${nodes[i].y} L${nodes[i + 1].x} ${nodes[i + 1].y}`);
+  }
+  const marks = nodes.map((n, i) => ({ x: n.x, y: n.y, r: i === 0 || i === nodes.length - 1 ? 11 : 8 }));
+  return { mobile, w, h: 370, segs, nodes, marks };
+}
+
+function SkillIcon({ name }: { name: string }) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-7">
+      {icons[name]}
+    </svg>
+  );
+}
 
 export default function CoreSkills() {
-  const rootRef = useRef<HTMLElement | null>(null);
-  const pts = xs.map((x, i) => ({ x: (x / 100) * 1112, y: tops[i] }));
-  const mobPts = [
-    { x: 84, y: 46 }, { x: 254, y: 46 }, { x: 254, y: 186 }, { x: 84, y: 186 },
-    { x: 84, y: 326 }, { x: 254, y: 326 }, { x: 254, y: 466 },
-  ];
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const [layout, setLayout] = useState<Layout | null>(null);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    const nodes = [...root.querySelectorAll<HTMLElement>('[data-skill-node]')];
-    const tweens: gsap.core.Tween[] = [];
-    nodes.forEach((node, i) => {
-      tweens.push(gsap.fromTo(node, { opacity: 0, scale: 0.6 }, {
-        opacity: 1, scale: 1, ease: 'none',
-        scrollTrigger: { trigger: root, start: `top ${78 - i * 4}%`, end: `top ${62 - i * 4}%`, scrub: 0.4 },
-      }));
-    });
-    return () => tweens.forEach((t) => { t.scrollTrigger?.kill(); t.kill(); });
+    const wrap = wrapRef.current;
+    if (!wrap) return;
+    const measure = () => {
+      const mobile = window.innerWidth < 768;
+      setLayout(buildLayout(wrap.clientWidth, mobile));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(wrap);
+    window.addEventListener('resize', measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measure);
+    };
   }, []);
 
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    if (!wrap) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setProgress(1);
+      return;
+    }
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const rect = wrap.getBoundingClientRect();
+      const start = window.innerHeight * 0.88;
+      const end = window.innerHeight * 0.22;
+      const p = (start - rect.top) / Math.max(1, start - end);
+      setProgress(Math.max(0, Math.min(1, p)));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [layout]);
+
+  const segs = layout?.segs ?? [];
+  const drawn = progress * segs.length;
+
   return (
-    <section id="skills" ref={rootRef} className="relative py-[clamp(32px,4.5vw,72px)]">
+    <section id="skills" className="relative py-[clamp(32px,4.5vw,72px)]">
       <div className="ink-wrap" data-thread-lane="true">
         <SectionHeading small="core" big="SKILLS" />
 
-        <Reveal className="relative mx-auto mt-12 hidden h-[370px] max-w-[1112px] md:mt-16 md:block">
-          <svg viewBox="0 0 1112 370" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" fill="none" aria-hidden="true">
-            {pts.map((p, i) => {
-              const r = i === 0 ? 10 : 7.5;
-              const inner = r * 0.09;
-              const arm = r * 0.78;
-              return (
-                <path
-                  key={i}
-                  transform={`translate(${p.x.toFixed(1)} ${p.y})`}
-                  d={`M0 ${-r} Q${inner} ${-inner} ${arm} 0 Q${inner} ${inner} 0 ${r} Q${-inner} ${inner} ${-arm} 0 Q${-inner} ${-inner} 0 ${-r}Z`}
-                  fill="var(--i-ink)"
-                />
-              );
-            })}
-          </svg>
-          {site.skills.map((s, i) => (
-            <div
-              key={s.label}
-              data-skill-node className={`skill-node ${tops[i] === 150 ? '-translate-y-full pb-4' : 'pt-4'}`}
-              style={{ left: `${xs[i]}%`, top: `${tops[i]}px` }}
-            >
-              {tops[i] === 150 ? null : (
-                <span data-skill-center className="skill-dot mb-3 grid size-12 shrink-0 place-items-center rounded-full border border-(--i-ink)/30 bg-transparent">
-                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-7">
-                    {icons[s.icon]}
-                  </svg>
-                </span>
-              )}
-              <span>
-                <span className="block font-body text-[9px] uppercase tracking-[0.3em] text-(--i-ink)/45">0{i + 1}</span>
-                <span className="mt-1 block font-serif-accent text-[19px] italic leading-tight">{s.label}</span>
-              </span>
-              {tops[i] === 150 ? (
-                <span data-skill-center className="skill-dot order-last mt-3 grid size-12 shrink-0 place-items-center rounded-full border border-(--i-ink)/30 bg-transparent">
-                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-7">
-                    {icons[s.icon]}
-                  </svg>
-                </span>
-              ) : null}
-            </div>
-          ))}
-        </Reveal>
+        <div ref={wrapRef} className="relative mx-auto mt-12 w-full max-w-[1112px] md:mt-16" style={{ height: layout?.h ?? 370 }}>
+          {layout ? (
+            <>
+              <svg
+                aria-hidden="true"
+                className="pointer-events-none absolute left-0 top-0 overflow-visible text-(--i-ink)"
+                width={layout.w}
+                height={layout.h}
+              >
+                {layout.segs.map((d, i) => {
+                  const local = Math.max(0, Math.min(1, drawn - i));
+                  return (
+                    <path
+                      key={d}
+                      d={d}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.2"
+                      opacity={local > 0 ? 1 : 0}
+                      pathLength={1}
+                      strokeDasharray={`${local} 1`}
+                    />
+                  );
+                })}
+                {layout.marks.map((m, i) => {
+                  const appear = Math.max(0, Math.min(1, drawn - i + 0.15));
+                  return (
+                    <g key={`${m.x}-${m.y}`} transform={`translate(${m.x} ${m.y})`}>
+                      <path
+                        d={diamond(m.r)}
+                        fill="currentColor"
+                        opacity={appear}
+                        style={{
+                          transform: `scale(${appear}) rotate(${(1 - appear) * -90}deg)`,
+                          transformOrigin: '50% 50%',
+                          transformBox: 'fill-box',
+                        }}
+                      />
+                    </g>
+                  );
+                })}
+              </svg>
 
-        <div className="relative mx-auto mt-10 h-[560px] max-w-[338px] md:hidden">
-          <svg viewBox="0 0 338 560" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" fill="none" aria-hidden="true">
-            {mobPts.map((p, i) => (
-              <path key={i} transform={`translate(${p.x} ${p.y})`} d="M0 -7 Q0.8 -0.8 6 0 Q0.8 0.8 0 7 Q-0.8 0.8 -6 0 Q-0.8 -0.8 0 -7Z" fill="var(--i-ink)" />
-            ))}
-          </svg>
-          {site.skills.map((s, i) => {
-            const pos = [
-              { left: 84, top: 46 }, { left: 254, top: 46 },
-              { left: 254, top: 186 }, { left: 84, top: 186 },
-              { left: 84, top: 326 }, { left: 254, top: 326 },
-              { left: 254, top: 466 },
-            ][i];
-            return (
-              <div key={s.label} data-skill-node className="absolute flex w-[130px] -translate-x-1/2 flex-col items-center text-center" style={{ left: pos.left, top: pos.top - 22 }}>
-                <span data-skill-center className="grid size-11 shrink-0 place-items-center rounded-full border border-(--i-ink)/30 bg-transparent">
-                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-6">
-                    {icons[s.icon]}
-                  </svg>
-                </span>
-                <span className="mt-2 block font-body text-[9px] uppercase tracking-[0.3em] text-(--i-ink)/45">0{i + 1}</span>
-                <span className="mt-0.5 block font-serif-accent text-[19px] italic leading-tight">{s.label}</span>
-              </div>
-            );
-          })}
+              {site.skills.map((s, i) => {
+                const node = layout.nodes[i];
+                const appear = Math.max(0, Math.min(1, (progress - i * 0.08) / 0.18));
+                if (layout.mobile) {
+                  return (
+                    <div
+                      key={s.label}
+                      data-skill-node
+                      className="absolute flex flex-col items-center text-center"
+                      style={{
+                        left: node.x,
+                        top: node.y - 24,
+                        width: 'calc(50% - 24px)',
+                        opacity: appear,
+                        transform: `translate(-50%, ${(1 - appear) * 10}px)`,
+                      }}
+                    >
+                      <span data-skill-center className="skill-dot mb-3 grid size-12 shrink-0 place-items-center rounded-full border border-(--i-ink)/25 bg-(--i-paper)">
+                        <SkillIcon name={s.icon} />
+                      </span>
+                      <span>
+                        <span className="block font-body text-[9px] uppercase tracking-[0.3em] text-(--i-ink)/45">0{i + 1}</span>
+                        <span className="mt-1 block font-serif-accent text-[19px] italic leading-tight">{s.label}</span>
+                      </span>
+                    </div>
+                  );
+                }
+
+                return (
+                  <div
+                    key={s.label}
+                    data-skill-node
+                    className={`skill-node absolute flex flex-col items-center text-center ${node.top ? 'pb-6' : 'pt-6'}`}
+                    style={{
+                      left: node.x,
+                      top: node.y,
+                      opacity: appear,
+                      transform: node.top
+                        ? `translate(-50%, calc(-100% + ${(1 - appear) * 10}px))`
+                        : `translate(-50%, ${(1 - appear) * 10}px)`,
+                    }}
+                  >
+                    {node.top ? null : (
+                      <span data-skill-center className="skill-dot mb-3 grid size-12 shrink-0 place-items-center rounded-full border border-(--i-ink)/25 bg-(--i-paper)">
+                        <SkillIcon name={s.icon} />
+                      </span>
+                    )}
+                    <span>
+                      <span className="block font-body text-[9px] uppercase tracking-[0.3em] text-(--i-ink)/45">0{i + 1}</span>
+                      <span className="mt-1 block font-serif-accent text-[19px] italic leading-tight">{s.label}</span>
+                    </span>
+                    {node.top ? (
+                      <span data-skill-center className="skill-dot order-last mt-3 grid size-12 shrink-0 place-items-center rounded-full border border-(--i-ink)/25 bg-(--i-paper)">
+                        <SkillIcon name={s.icon} />
+                      </span>
+                    ) : null}
+                  </div>
+                );
+              })}
+            </>
+          ) : null}
         </div>
       </div>
     </section>

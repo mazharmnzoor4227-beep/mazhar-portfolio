@@ -8,7 +8,6 @@ import CoreSkills from './CoreSkills';
 import Work from './Work';
 import Components from './Components';
 import BlogTeasers from './BlogTeasers';
-import YouTube from './YouTube';
 import Contact from './Contact';
 import Footer from './Footer';
 import PageThread from './PageThread';
@@ -28,7 +27,6 @@ export default function Home() {
         <Work />
         <Components />
         <BlogTeasers />
-        <YouTube />
         <Contact />
       </main>
       <Footer variant="home" />
