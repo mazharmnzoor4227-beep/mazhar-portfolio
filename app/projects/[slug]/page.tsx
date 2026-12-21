@@ -17,6 +17,6 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function LegacyProjectPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const project = getProject(slug);
-  const href = !project ? '/#work' : project.kind === 'app' ? `/apps/${project.slug}` : (project.demoUrl ?? '/#work');
+  const href = !project ? '/#work' : project.kind === 'app' ? `/apps/${project.slug}` : (project.liveUrl ?? project.demoUrl ?? '/#work');
   return <ProjectRedirect href={href} />;
 }
